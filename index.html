@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>"個人形象網站範例"</title>
+  <section class="hero">
+
+    <!-- 個人資訊 -->
+    <div class="hero-content">
+        <h1 class="main-title">吳守喆的個人網站</h1>
+       
+    </div>
+
+</section>
+
+</section>
+  <style>
+    /* 全域樣式 */
+    body {
+      margin: 0; padding: 0;
+      background: #392658; /* 深色背景 */
+      color: #eee;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+    h1, h2, h3 { margin: 0.5em 0; }
+    a { color: #00aaff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    /* 頭像樣式 */
+    #avatarContainer {
+      position: relative;
+      padding: 2rem;
+      text-align: center;
+    }
+    #avatar {
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      border: 3px solid #00aaff;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+    #avatar:active {
+      transform: scale(0.95);
+    }
+    /* 介紹詞容器，初始隱藏 */
+    #introContainer {
+      position: absolute;
+      top: 2.5rem; left: 2rem;
+      visibility: hidden;
+    }
+    /* 卡片樣式 */
+    .introCard {
+      background: rgba(255,255,255,0.1);
+      margin: 0.5rem 0;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      color: #fff;
+      opacity: 0;
+      transform: translateY(-20px);
+      user-select: none; /* 禁止選取 */
+    }
+    /* 當容器展開後，卡片套用動畫 */
+    #introContainer.expanded { visibility: visible; }
+    #introContainer.expanded .introCard {
+      animation: fadeInDown 0.5s forwards;
+    }
+    /* 依序延遲 */
+    #introContainer.expanded .introCard:nth-child(1) { animation-delay: 0s; }
+    #introContainer.expanded .introCard:nth-child(2) { animation-delay: 0.1s; }
+    #introContainer.expanded .introCard:nth-child(3) { animation-delay: 0.2s; }
+    #introContainer.expanded .introCard:nth-child(4) { animation-delay: 0.3s; }
+    #introContainer.expanded .introCard:nth-child(5) { animation-delay: 0.4s; }
+    #introContainer.expanded .introCard:nth-child(6) { animation-delay: 0.5s; }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    /* 專案卡片區 */
+    #projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      padding: 1rem 2rem;
+    }
+    .project-card {
+      background: #111;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+    .project-card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.2em;
+      color: #00ccff;
+    }
+    .project-card p { margin-bottom: 0.8rem; }
+    .project-card a.button {
+      display: inline-block;
+      padding: 0.6rem 1rem;
+      background: #0066cc;
+      color: #fff; border-radius: 4px;
+      transition: background 0.3s;
+    }
+    .project-card a.button:hover {
+      background: #004c99;
+    }
+    /* 響應式調整 */
+    @media (max-width: 600px) {
+      #avatarContainer { padding: 1rem; }
+      #projects { padding: 0.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頭像區 -->
+  <div id="avatarContainer">
+    <!-- 佔位圖片，請替換 src 與 alt -->
+    <img id="avatar" src="123.jfif" alt="大頭照">
+    <!-- 介紹詞卡片（預設隱藏） -->
+    <div id="introContainer">
+      <div class="introCard">你好，我是吳守喆。</div>
+      <div class="introCard">國立臺灣海洋大學養殖系畢業。</div>
+      <div class="introCard">還在學習程式設計。</div>
+      <div class="introCard">喜歡創新設計與互動效果。</div>
+    </div>
+  </div>
+
+
+
+  <!-- 專案卡片區 -->
+  <div id="projects">
+    <!-- 專案 1 -->
+    <div class="project-card">
+      <h3>教育手板生成</h3>
+      <p>使用AI生成魚類的教育手版</p>
+      <a class="button" href="fish.png" target="_blank">查看 GitHub</a>
+    </div>
+  </div>
+
+  <script>
+    // 點擊頭像切換介紹詞顯示
+    const avatar = document.getElementById('avatar');
+    const intro = document.getElementById('introContainer');
+    avatar.addEventListener('click', () => {
+      intro.classList.toggle('expanded');
+    });
+    // 阻止介紹詞區的右鍵與選取
+    intro.addEventListener('contextmenu', e => e.preventDefault());
+    intro.addEventListener('copy', e => e.preventDefault());
+    intro.addEventListener('selectstart', e => e.preventDefault());
+    // 可選：全局禁止複製行為
+    document.addEventListener('copy', e => {
+      e.preventDefault();
+      alert('此內容禁止複製');
+    });
+  </script>
+
+</body>
+</html>
